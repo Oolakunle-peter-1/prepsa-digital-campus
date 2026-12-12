@@ -348,6 +348,27 @@ img {
       #102e5c
     );
 }
+    /* ================= ADMISSIONS BUTTON REFINEMENT ================= */
+
+#admissions .flex.flex-wrap a {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .35s cubic-bezier(.16, 1, .3, 1),
+    box-shadow .35s ease,
+    background-color .35s ease,
+    border-color .35s ease,
+    color .35s ease;
+}
+
+#admissions .flex.flex-wrap a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.22);
+}
+
+#admissions .flex.flex-wrap a:active {
+  transform: translateY(-1px);
+}
 
     /* ================= SECTION ANIMATIONS ================= */
 
