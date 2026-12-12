@@ -1,4 +1,3 @@
-
 import { db } from "./firebase.js";
 
 import {
@@ -25,8 +24,14 @@ const COLORS = {
   white: "#FFFFFF"
 };
 
+/* Categories that must never appear in the gallery */
+const EXCLUDED_CATEGORIES = new Set([
+  "school-logo",
+  "promotions"
+]);
+
 let mediaItems = [];
-let activeCategory = "All";
+let activeCategory = "all";
 let filterContainer = null;
 
 /* =========================================
@@ -54,6 +59,17 @@ function getMediaType(item) {
 
 function getCategory(item) {
   return String(item.category || "Uncategorised").trim();
+}
+
+/* Normalize categories for reliable comparison */
+function getCategoryKey(item) {
+  return getCategory(item)
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-");
+}
+
+function isExcludedCategory(item) {
+  return EXCLUDED_CATEGORIES.has(getCategoryKey(item));
 }
 
 function getDateValue(item) {
@@ -569,6 +585,8 @@ function showMessage(title, description, icon = "✦") {
 }
 
 function showLoading() {
+  if (!gallery) return;
+
   gallery.replaceChildren();
 
   const loading = createElement("div", "prepsa-loading");
@@ -593,45 +611,61 @@ function showLoading() {
 function createFilterBar() {
   if (filterContainer) {
     filterContainer.remove();
+    filterContainer = null;
   }
 
   filterContainer = document.createElement("div");
   filterContainer.id = "prepsa-gallery-filters";
 
-  const uniqueCategories = [
-    "All",
-    ...new Set(
-      mediaItems
-        .map(getCategory)
-        .filter(category =>
-          category &&
-          category.toLowerCase() !== "all"
-        )
-    )
+  /* Build unique, permitted categories only */
+  const categories = new Map();
+
+  mediaItems.forEach(item => {
+    const key = getCategoryKey(item);
+
+    if (
+      !key ||
+      key === "all" ||
+      EXCLUDED_CATEGORIES.has(key) ||
+      categories.has(key)
+    ) {
+      return;
+    }
+
+    categories.set(key, getCategory(item));
+  });
+
+  const filters = [
+    { key: "all", label: "All" },
+    ...Array.from(categories, ([key, label]) => ({
+      key,
+      label
+    }))
   ];
 
-  uniqueCategories.forEach(category => {
+  filters.forEach(({ key, label }) => {
     const button = createElement(
       "button",
       "prepsa-filter",
-      category
+      label
     );
 
     button.type = "button";
+    button.dataset.category = key;
 
-    if (category === activeCategory) {
+    if (key === activeCategory) {
       button.classList.add("active");
     }
 
     button.addEventListener("click", () => {
-      activeCategory = category;
+      activeCategory = key;
 
       filterContainer
         .querySelectorAll(".prepsa-filter")
         .forEach(filter => {
           filter.classList.toggle(
             "active",
-            filter.textContent === activeCategory
+            filter.dataset.category === activeCategory
           );
         });
 
@@ -664,6 +698,13 @@ function openLightbox(item) {
   const overlay = createElement(
     "div",
     "prepsa-lightbox"
+  );
+
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute(
+    "aria-label",
+    item.title || "PREPSA media viewer"
   );
 
   const inner = createElement(
@@ -739,6 +780,7 @@ function openLightbox(item) {
   overlay.append(inner, closeButton);
 
   document.body.appendChild(overlay);
+  closeButton.focus();
 }
 
 /* =========================================
@@ -841,24 +883,30 @@ function createMediaCard(item, index) {
 ========================================= */
 
 function renderGallery() {
+  if (!gallery) return;
+
   gallery.replaceChildren();
 
+  /*
+   * Final safety filter:
+   * excluded categories cannot appear in All
+   * or in any individual category.
+   */
   const galleryItems = mediaItems.filter(item =>
-  getCategory(item).toLowerCase() !== "school-logo"
-);
+    getMediaURL(item) && !isExcludedCategory(item)
+  );
 
-const filteredItems =
-  activeCategory === "All"
-    ? galleryItems
-    : galleryItems.filter(item =>
-        getCategory(item).toLowerCase() ===
-        activeCategory.toLowerCase()
-      );
+  const filteredItems =
+    activeCategory === "all"
+      ? galleryItems
+      : galleryItems.filter(item =>
+          getCategoryKey(item) === activeCategory
+        );
 
   if (!filteredItems.length) {
     showMessage(
       "No Media Found",
-      activeCategory === "All"
+      activeCategory === "all"
         ? "Published school memories will appear here."
         : `There are currently no published items in ${activeCategory}.`
     );
@@ -911,20 +959,23 @@ async function loadGallery() {
         id: document.id,
         ...document.data()
       }))
-      .filter(item => getMediaURL(item))
+      .filter(item =>
+        getMediaURL(item) &&
+        !isExcludedCategory(item)
+      )
       .sort(
         (a, b) => getDateValue(b) - getDateValue(a)
       );
 
     console.log(
-      "PREPSA published media loaded:",
+      "PREPSA published gallery media loaded:",
       mediaItems.length
     );
 
     if (!mediaItems.length) {
       showMessage(
         "Your Gallery Is Ready",
-        "No published media with a valid Cloudinary URL was found. Publish media from the admin dashboard to display it here."
+        "No published gallery media with a valid Cloudinary URL was found. Publish media from the admin dashboard to display it here."
       );
 
       if (filterContainer) {
@@ -935,7 +986,7 @@ async function loadGallery() {
       return;
     }
 
-    activeCategory = "All";
+    activeCategory = "all";
 
     createFilterBar();
     renderGallery();
