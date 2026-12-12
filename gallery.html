@@ -550,48 +550,64 @@
       position: relative;
       text-align: center;
       margin-bottom: 48px;
-      padding-bottom: 24px;
-    }
 
-    .section-heading::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 65px;
-      height: 3px;
-      transform: translateX(-50%);
-      border-radius: 10px;
-      background: linear-gradient(
-        90deg,
-        var(--cyan),
-        var(--gold)
-      );
-    }
+.section-heading {
+  position: relative;
+  text-align: center;
+  margin-bottom: 52px;
+  padding-bottom: 27px;
+}
 
-    .section-heading .eyebrow {
-      display: block;
-      color: #0C8CA9;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
+.section-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 76px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--cyan),
+    var(--gold),
+    var(--cyan)
+  );
+  background-size: 200% auto;
+  box-shadow: 0 3px 14px rgba(0,180,216,0.16);
+  animation: lineShimmer 5s linear infinite;
+}
 
-    .section-heading h2 {
-      font-size: clamp(23px, 4vw, 30px);
-      line-height: 1.4;
-      margin-bottom: 10px;
-      font-weight: 800;
-    }
+.section-heading .eyebrow {
+  display: block;
+  color: #0C8CA9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
 
-    .section-heading p {
-      color: #64748B;
-      font-size: 13px;
-      line-height: 1.8;
-      max-width: 650px;
-      margin: auto;
-    }
+.section-heading h2 {
+  color: #0A1F44;
+  font-size: clamp(25px, 4.2vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+  margin-bottom: 13px;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.section-heading p {
+  color: #64748B;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.15px;
+  max-width: 660px;
+  margin: auto;
+  text-wrap: pretty;
+}
+
 
     /* =========================================
        GALLERY CONTAINER
