@@ -17,12 +17,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
 
   <style>
+    /* =========================================
+       PREPSA GALLERY DESIGN SYSTEM
+    ========================================= */
+
     :root {
       --navy: #0A1F44;
       --navy-light: #123B70;
@@ -40,6 +45,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
     body {
@@ -47,27 +53,34 @@
       background: var(--background);
       color: var(--navy);
       min-height: 100vh;
+      width: 100%;
       overflow-x: hidden;
     }
 
-    /* HEADER */
+    img {
+      max-width: 100%;
+    }
+
+    /* =========================================
+       HEADER
+    ========================================= */
 
     header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(10, 31, 68, 0.94);
-  color: var(--white);
-  padding: 13px 6%;
-  border-bottom: 1px solid rgba(212,175,55,0.22);
-  box-shadow: 0 8px 30px rgba(3,12,29,0.16);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition:
-    background .35s ease,
-    box-shadow .35s ease;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 31, 68, 0.94);
+      color: var(--white);
+      padding: 13px 6%;
+      border-bottom: 1px solid rgba(212,175,55,0.22);
+      box-shadow: 0 8px 30px rgba(3,12,29,0.16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition:
+        background .35s ease,
+        box-shadow .35s ease;
     }
-    
+
     .header-content {
       max-width: 1200px;
       margin: auto;
@@ -81,22 +94,38 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
       min-width: 0;
       color: white;
       text-decoration: none;
       font-weight: 800;
       font-size: 19px;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.9px;
+      transition: transform .35s ease;
+    }
+
+    .brand:hover {
+      transform: translateY(-2px);
     }
 
     .brand-logo {
       display: block;
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       flex-shrink: 0;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 12px;
+      padding: 3px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(212,175,55,0.3);
+      transition:
+        border-color .35s ease,
+        box-shadow .35s ease;
+    }
+
+    .brand:hover .brand-logo {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(212,175,55,0.2);
     }
 
     .brand-fallback {
@@ -115,46 +144,76 @@
     }
 
     header .home-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 17px;
       color: white;
       text-decoration: none;
-      font-size: 13px;
-      transition: color 0.3s ease;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      background: rgba(255,255,255,0.06);
+      transition:
+        color .3s ease,
+        background .3s ease,
+        border-color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
     }
 
     header .home-link:hover {
       color: var(--gold);
+      background: rgba(212,175,55,0.1);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
     }
 
-    /* HERO */
+    header .home-link:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    /* =========================================
+       HERO SECTION
+    ========================================= */
 
     .hero {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      min-height: 390px;
+      min-height: 420px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 85px 20px 95px;
+      padding: 95px 20px 105px;
       color: white;
 
       background:
         radial-gradient(
-          ellipse at 15% 30%,
-          rgba(0,180,216,0.20),
-          transparent 38%
+          ellipse at 12% 20%,
+          rgba(0,180,216,0.24),
+          transparent 36%
         ),
         radial-gradient(
-          ellipse at 85% 65%,
-          rgba(212,175,55,0.15),
-          transparent 35%
+          ellipse at 88% 78%,
+          rgba(212,175,55,0.20),
+          transparent 34%
+        ),
+        radial-gradient(
+          ellipse at 50% 50%,
+          rgba(18,59,112,0.55),
+          transparent 65%
         ),
         linear-gradient(
-          135deg,
-          #071831,
+          125deg,
+          #061329 0%,
           #0A1F44 48%,
-          #123B70
+          #123B70 100%
         );
     }
 
@@ -213,11 +272,13 @@
     }
 
     .hero h1 {
-      font-size: clamp(32px, 6vw, 55px);
+      font-size: clamp(34px, 6vw, 58px);
       font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 18px;
-      text-shadow: 0 5px 25px rgba(0,0,0,0.25);
+      line-height: 1.16;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+      text-shadow: 0 6px 28px rgba(0,0,0,0.3);
+      text-wrap: balance;
     }
 
     .hero h1 span {
@@ -235,26 +296,36 @@
     }
 
     .hero p {
-      max-width: 660px;
+      max-width: 680px;
       margin: auto;
       color: #DCE8F5;
       font-size: 14px;
-      line-height: 1.9;
+      font-weight: 400;
+      line-height: 2;
+      letter-spacing: 0.15px;
+      text-wrap: pretty;
     }
 
     .hero-line {
-      width: 65px;
+      position: relative;
+      width: 90px;
       height: 4px;
       border-radius: 10px;
       background: linear-gradient(
         90deg,
         var(--cyan),
-        var(--gold)
+        var(--gold),
+        var(--cyan)
       );
-      margin: 25px auto 0;
+      background-size: 200% auto;
+      margin: 28px auto 0;
+      box-shadow: 0 0 18px rgba(0,180,216,0.22);
+      animation: lineShimmer 5s linear infinite;
     }
 
-    /* FLOATING LIGHT PARTICLES */
+    /* =========================================
+       HERO PARTICLES
+    ========================================= */
 
     .hero-particles {
       position: absolute;
@@ -308,7 +379,9 @@
       animation-delay: 4s;
     }
 
-    /* ANNOUNCEMENT TICKER */
+    /* =========================================
+       ANNOUNCEMENT TICKER
+    ========================================= */
 
     .updates {
       position: relative;
@@ -389,17 +462,66 @@
       animation-play-state: paused;
     }
 
-    /* MAIN CONTENT */
+    /* =========================================
+       MAIN CONTENT
+    ========================================= */
 
     main {
+      position: relative;
+      isolation: isolate;
       max-width: 1200px;
       margin: auto;
-      padding: 65px 20px;
+      padding: 75px 20px;
     }
 
+    main::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background:
+        radial-gradient(
+          circle at 10% 15%,
+          rgba(0,180,216,0.035),
+          transparent 35%
+        ),
+        linear-gradient(
+          180deg,
+          #F8FAFD,
+          #F1F5FA
+        );
+      pointer-events: none;
+    }
+
+    /* =========================================
+       SECTION HEADING
+    ========================================= */
+
     .section-heading {
+      position: relative;
       text-align: center;
-      margin-bottom: 35px;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+    }
+
+    .section-heading::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 65px;
+      height: 3px;
+      transform: translateX(-50%);
+      border-radius: 10px;
+      background: linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--gold)
+      );
     }
 
     .section-heading .eyebrow {
@@ -413,16 +535,22 @@
 
     .section-heading h2 {
       font-size: clamp(23px, 4vw, 30px);
+      line-height: 1.4;
       margin-bottom: 10px;
+      font-weight: 800;
     }
 
     .section-heading p {
       color: #64748B;
       font-size: 13px;
       line-height: 1.8;
+      max-width: 650px;
+      margin: auto;
     }
 
-    /* GALLERY CONTAINER */
+    /* =========================================
+       GALLERY CONTAINER
+    ========================================= */
 
     #prepsa-media-gallery {
       display: grid;
@@ -431,21 +559,27 @@
         minmax(min(100%, 260px), 1fr)
       );
       gap: 24px;
+      align-items: start;
     }
 
     .prepsa-media-card {
       background: white;
+      border: 1px solid rgba(10,31,68,0.055);
       border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 8px 28px rgba(10,31,68,0.08);
       transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+        transform .35s cubic-bezier(.16,1,.3,1),
+        box-shadow .35s ease,
+        border-color .35s ease;
     }
 
     .prepsa-media-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 14px 35px rgba(10,31,68,0.13);
+      transform: translateY(-7px);
+      border-color: rgba(212,175,55,0.45);
+      box-shadow:
+        0 18px 42px rgba(10,31,68,0.13),
+        0 4px 14px rgba(212,175,55,0.07);
     }
 
     .prepsa-media-item {
@@ -454,6 +588,11 @@
       aspect-ratio: 4 / 3;
       object-fit: cover;
       background: #E2E8F0;
+      transition: transform .6s cubic-bezier(.16,1,.3,1);
+    }
+
+    .prepsa-media-card:hover .prepsa-media-item {
+      transform: scale(1.035);
     }
 
     .prepsa-media-caption {
@@ -462,6 +601,8 @@
 
     .prepsa-media-caption h3 {
       font-size: 15px;
+      line-height: 1.6;
+      font-weight: 700;
       margin-bottom: 8px;
     }
 
@@ -482,9 +623,12 @@
       font-size: 14px;
     }
 
-    /* FOOTER */
+    /* =========================================
+       FOOTER
+    ========================================= */
 
     footer {
+      position: relative;
       background:
         radial-gradient(
           circle at 50% 0%,
@@ -494,7 +638,7 @@
         var(--navy);
       color: white;
       text-align: center;
-      padding: 35px 15px;
+      padding: 40px 15px;
       font-size: 12px;
       line-height: 2;
       border-top: 1px solid rgba(255,255,255,0.08);
@@ -546,12 +690,15 @@
       font-size: 11px;
     }
 
-    /* ANIMATIONS */
+    /* =========================================
+       ANIMATIONS
+    ========================================= */
 
     @keyframes floatGlow {
       from {
         transform: translate(0, 0) scale(1);
       }
+
       to {
         transform: translate(55px, 35px) scale(1.2);
       }
@@ -560,15 +707,24 @@
     @keyframes heroReveal {
       from {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(30px) scale(0.98);
+        filter: blur(5px);
       }
+
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
+        filter: blur(0);
       }
     }
 
     @keyframes goldShimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes lineShimmer {
       to {
         background-position: 200% center;
       }
@@ -579,6 +735,7 @@
         transform: translateY(0);
         opacity: 0.25;
       }
+
       50% {
         transform: translateY(-28px);
         opacity: 0.8;
@@ -589,20 +746,29 @@
       from {
         transform: translateX(0);
       }
+
       to {
         transform: translateX(-50%);
       }
     }
 
-    /* RESPONSIVE DESIGN */
+    /* =========================================
+       RESPONSIVE DESIGN
+    ========================================= */
 
     @media (max-width: 650px) {
+
       header {
-        padding: 14px 5%;
+        padding: 12px 5%;
+      }
+
+      .header-content {
+        gap: 10px;
       }
 
       .brand {
         gap: 9px;
+        font-size: 17px;
       }
 
       .brand-logo {
@@ -615,6 +781,7 @@
       }
 
       header .home-link {
+        padding: 9px 12px;
         font-size: 11px;
       }
 
@@ -628,8 +795,14 @@
         letter-spacing: 2px;
       }
 
+      .hero h1 {
+        font-size: clamp(30px, 8vw, 42px);
+        letter-spacing: -0.8px;
+      }
+
       .hero p {
         font-size: 12px;
+        line-height: 1.9;
       }
 
       .updates {
@@ -653,11 +826,27 @@
       }
 
       main {
-        padding: 45px 15px;
+        padding: 50px 15px;
+      }
+
+      .section-heading {
+        margin-bottom: 35px;
+      }
+
+      .section-heading h2 {
+        font-size: 24px;
       }
 
       #prepsa-media-gallery {
         gap: 17px;
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(min(100%, 220px), 1fr)
+        );
+      }
+
+      .prepsa-media-caption {
+        padding: 15px;
       }
 
       .footer-logo {
@@ -666,7 +855,43 @@
       }
     }
 
+    @media (max-width: 380px) {
+
+      .header-content {
+        gap: 8px;
+      }
+
+      .brand {
+        font-size: 15px;
+        gap: 7px;
+      }
+
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+      }
+
+      header .home-link {
+        padding: 8px 10px;
+        font-size: 10px;
+      }
+
+      .updates-label {
+        padding: 0 9px;
+        font-size: 8px;
+      }
+
+      #prepsa-media-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================
+       REDUCED MOTION ACCESSIBILITY
+    ========================================= */
+
     @media (prefers-reduced-motion: reduce) {
+
       *,
       *::before,
       *::after {
@@ -676,6 +901,7 @@
         transition-duration: 0.01ms !important;
       }
     }
+
   </style>
 </head>
 
@@ -716,6 +942,7 @@
   <!-- HERO SECTION -->
 
   <section class="hero">
+
     <div class="hero-particles" aria-hidden="true">
       <span class="particle"></span>
       <span class="particle"></span>
@@ -725,7 +952,10 @@
     </div>
 
     <div class="hero-content">
-      <p class="eyebrow">PRESCIOUS PRIME STARS ACADEMY</p>
+
+      <p class="eyebrow">
+        PRESCIOUS PRIME STARS ACADEMY
+      </p>
 
       <h1>
         Moments That <span>Inspire Greatness</span>
@@ -738,12 +968,16 @@
       </p>
 
       <div class="hero-line"></div>
+
     </div>
   </section>
 
   <!-- CONTINUOUS UPDATES TICKER -->
 
-  <section class="updates" aria-label="PREPSA school updates">
+  <section
+    class="updates"
+    aria-label="PREPSA school updates"
+  >
 
     <div class="updates-label">
       <span aria-hidden="true">✦</span>
@@ -815,14 +1049,20 @@
   <main>
 
     <div class="section-heading">
-      <span class="eyebrow">LIFE AT PREPSA</span>
 
-      <h2>Explore Our School Moments</h2>
+      <span class="eyebrow">
+        LIFE AT PREPSA
+      </span>
+
+      <h2>
+        Explore Our School Moments
+      </h2>
 
       <p>
         A collection of our published school photographs,
         videos, activities and memorable experiences.
       </p>
+
     </div>
 
     <!-- DO NOT CHANGE THIS ID: media-gallery.js USES IT -->
@@ -832,7 +1072,11 @@
       aria-live="polite"
       aria-label="School photographs and videos"
     >
-      <p class="media-loading">Loading school media...</p>
+
+      <p class="media-loading">
+        Loading school media...
+      </p>
+
     </section>
 
   </main>
@@ -873,6 +1117,8 @@
     </p>
 
   </footer>
+
+  <!-- CURRENT YEAR -->
 
   <script>
     document.getElementById("current-year").textContent =
