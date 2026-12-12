@@ -53,14 +53,21 @@
     /* HEADER */
 
     header {
-      position: relative;
-      z-index: 5;
-      background: var(--navy);
-      color: var(--white);
-      padding: 16px 6%;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10, 31, 68, 0.94);
+  color: var(--white);
+  padding: 13px 6%;
+  border-bottom: 1px solid rgba(212,175,55,0.22);
+  box-shadow: 0 8px 30px rgba(3,12,29,0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    background .35s ease,
+    box-shadow .35s ease;
     }
-
+    
     .header-content {
       max-width: 1200px;
       margin: auto;
