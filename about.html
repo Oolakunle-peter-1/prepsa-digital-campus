@@ -455,11 +455,263 @@
 
     /* LEADERSHIP */
 
-    .leadership-intro {
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
+    /* =========================================
+   PREPSA LEADERSHIP TEAM
+========================================= */
+
+#leadership {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 5% 15%,
+      rgba(0,180,216,.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 95% 85%,
+      rgba(212,175,55,.09),
+      transparent 35%
+    ),
+    #F4F7FB;
+}
+
+.leadership-intro {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#prepsa-leadership-team {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 300px), 1fr)
+  );
+  gap: 26px;
+  align-items: stretch;
+}
+
+/* PROFILE CARD */
+
+.leader-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid rgba(10,31,68,.10);
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow:
+    0 12px 35px rgba(10,31,68,.08);
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.leader-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212,175,55,.6);
+  box-shadow:
+    0 20px 45px rgba(10,31,68,.14);
+}
+
+/* OFFICIAL PORTRAIT */
+
+.leader-portrait {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(
+    145deg,
+    #061329,
+    #123B70
+  );
+}
+
+.leader-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform .6s ease;
+}
+
+.leader-card:hover .leader-portrait img {
+  transform: scale(1.035);
+}
+
+.leader-portrait::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--cyan),
+    var(--gold),
+    var(--cyan)
+  );
+}
+
+/* PROFILE INFORMATION */
+
+.leader-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 26px;
+}
+
+.leader-position {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border: 1px solid rgba(0,180,216,.2);
+  border-radius: 30px;
+  background: #E9F9FC;
+  color: #087E98;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.leader-name {
+  margin: 14px 0 5px;
+  color: var(--navy);
+  font-size: clamp(21px, 2.5vw, 27px);
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.leader-qualifications {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.leader-bio {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* LEADERSHIP PITCH */
+
+.leader-pitch {
+  margin: 18px 0;
+  padding: 18px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 14px 14px 0;
+  background: #F4F7FB;
+  color: var(--navy);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.leader-pitch-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #087E98;
+  font-size: 10px;
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+/* SOCIAL MEDIA */
+
+.leader-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.leader-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 1px solid rgba(10,31,68,.15);
+  border-radius: 30px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 600;
+  transition:
+    background .3s ease,
+    color .3s ease;
+}
+
+.leader-socials a:hover {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+/* EXPANDABLE BIOGRAPHY */
+
+.leader-details {
+  margin-top: 12px;
+  border-top: 1px solid #E2E8F0;
+  padding-top: 15px;
+}
+
+.leader-details summary {
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.leader-details p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.leader-details summary:focus-visible,
+.leader-socials a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+/* MOBILE LEADERSHIP */
+
+@media (max-width: 600px) {
+  #prepsa-leadership-team {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .leader-card {
+    border-radius: 19px;
+  }
+
+  .leader-content {
+    padding: 20px;
+  }
+
+  .leader-portrait {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (hover: none) {
+  .leader-card:hover,
+  .leader-card:hover .leader-portrait img {
+    transform: none;
+  }
+  }
 
     /* CLOSING CTA */
 
