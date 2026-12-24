@@ -1,1 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
 
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta name="theme-color" content="#0A1F44">
+
+  <title>About Us | Prescious Prime Stars Academy</title>
+
+  <meta
+    name="description"
+    content="Discover the story, vision, mission, leadership, educational philosophy and core values of Prescious Prime Stars Academy in Apete, Abeokuta."
+  >
+
+  <link id="prepsa-favicon" rel="icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --navy: #0A1F44;
+      --navy-dark: #061329;
+      --gold: #D4AF37;
+      --cyan: #00B4D8;
+      --orange: #FFB703;
+      --white: #FFFFFF;
+      --light: #F4F7FB;
+      --text: #334155;
+      --muted: #64748B;
+      --radius: 24px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background: var(--light);
+      line-height: 1.7;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1200px, 90%);
+      margin-inline: auto;
+    }
+
+    /* HEADER */
+
+    .about-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,31,68,.96);
+      border-bottom: 1px solid rgba(212,175,55,.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      padding: 10px 17px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50px;
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      transition: .3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* HERO */
+
+    .about-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      min-height: 480px;
+      padding: 90px 20px;
+      text-align: center;
+      color: var(--white);
+
+      background:
+        radial-gradient(
+          ellipse at 12% 20%,
+          rgba(0,180,216,.24),
+          transparent 38%
+        ),
+        radial-gradient(
+          ellipse at 88% 80%,
+          rgba(212,175,55,.18),
+          transparent 35%
+        ),
+        linear-gradient(
+          125deg,
+          #061329,
+          #0A1F44 50%,
+          #123B70
+        );
+    }
+
+    .about-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .12;
+
+      background-image:
+        linear-gradient(
+          rgba(255,255,255,.2) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,.2) 1px,
+          transparent 1px
+        );
+
+      background-size: 48px 48px;
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 850px;
+      margin-inline: auto;
+      animation: heroReveal .9s ease both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .about-hero h1 {
+      margin: 20px 0;
+      font-size: clamp(38px, 6.5vw, 76px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -2px;
+      text-wrap: balance;
+    }
+
+    .gold-text {
+      color: var(--gold);
+    }
+
+    .about-hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: #DCE8F5;
+      font-size: clamp(14px, 1.5vw, 17px);
+      line-height: 1.9;
+    }
+
+    .hero-line {
+      width: 90px;
+      height: 4px;
+      margin: 26px auto;
+      border-radius: 10px;
+      background: linear-gradient(
+        90deg,
+        var(--cyan),
+        var(--gold)
+      );
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 23px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .btn-outline {
+      color: var(--white);
+      border-color: rgba(255,255,255,.3);
+      background: rgba(255,255,255,.06);
+    }
+
+    /* GENERAL SECTIONS */
+
+    .page-section {
+      padding: clamp(60px, 8vw, 110px) 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading .eyebrow {
+      color: #087E98;
+    }
+
+    .section-heading h2,
+    .story-content h2 {
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.25;
+      letter-spacing: -1px;
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      max-width: 680px;
+      margin: 12px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* STORY */
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: clamp(25px, 5vw, 65px);
+    }
+
+    .story-content p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.95;
+    }
+
+    .motto-card {
+      position: relative;
+      overflow: hidden;
+      padding: 42px 30px;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: linear-gradient(
+        145deg,
+        var(--navy),
+        #123B70
+      );
+      box-shadow: 0 18px 40px rgba(10,31,68,.14);
+    }
+
+    .motto-card h3 {
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--gold);
+      line-height: 1.2;
+      margin: 14px 0;
+    }
+
+    .motto-card p {
+      font-size: 14px;
+      color: #DCE8F5;
+    }
+
+    /* SHARED CARDS */
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 270px), 1fr)
+      );
+      gap: 22px;
+    }
+
+    .premium-card {
+      padding: 28px;
+      border: 1px solid rgba(10,31,68,.09);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(10,31,68,.06);
+      transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+    }
+
+    .premium-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 38px rgba(10,31,68,.12);
+    }
+
+    .premium-card h3 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 21px;
+    }
+
+    .premium-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* VALUES */
+
+    .dark-section {
+      color: var(--white);
+      background:
+        radial-gradient(
+          circle at 90% 10%,
+          rgba(0,180,216,.15),
+          transparent 35%
+        ),
+        var(--navy);
+    }
+
+    .dark-section .section-heading h2 {
+      color: var(--white);
+    }
+
+    .dark-section .section-heading .eyebrow {
+      color: var(--gold);
+    }
+
+    .dark-section .section-heading p {
+      color: #DCE8F5;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .value-card {
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 20px;
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(10px);
+      transition: transform .3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .value-number {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .value-card h3 {
+      margin: 10px 0 0;
+      font-size: 20px;
+    }
+
+    /* LEADERSHIP */
+
+    .leadership-intro {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* CLOSING CTA */
+
+    .future-cta {
+      text-align: center;
+      color: var(--white);
+      background: linear-gradient(
+        135deg,
+        #061329,
+        #0A1F44,
+        #123B70
+      );
+    }
+
+    .future-cta h2 {
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.2;
+      margin: 16px 0;
+    }
+
+    .future-cta p {
+      color: #DCE8F5;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    /* FOOTER */
+
+    .about-footer {
+      padding: 35px 20px;
+      text-align: center;
+      color: var(--white);
+      background: var(--navy-dark);
+    }
+
+    .about-footer p {
+      margin: 7px 0;
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+      .container {
+        width: 92%;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-hero {
+        min-height: 400px;
+        padding: 70px 16px;
+      }
+
+      .header-inner {
+        min-height: 65px;
+      }
+
+      .brand-logo {
+        width: 44px;
+        height: 44px;
+      }
+
+      .brand {
+        font-size: 15px;
+        gap: 8px;
+      }
+
+      .nav-link {
+        font-size: 10px;
+        padding: 9px 12px;
+      }
+
+      .value-card {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="about-header">
+    <div class="container header-inner">
+
+      <a href="./index.html" class="brand">
+
+        <img
+          data-prepsa-logo
+          class="brand-logo"
+          alt="PREPSA school logo"
+        >
+
+        <span data-prepsa-logo-fallback>
+          PREPSA
+        </span>
+
+      </a>
+
+      <nav class="header-links" aria-label="Page navigation">
+
+        <a href="./index.html" class="nav-link">
+          ← Home
+        </a>
+
+        <a href="./gallery.html" class="nav-link">
+          Gallery
+        </a>
+
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="about-hero">
+
+      <div class="hero-content">
+
+        <span class="eyebrow">
+          About Prescious Prime Stars Academy
+        </span>
+
+        <h1>
+          Our Story,
+          <span class="gold-text">
+            Our Purpose, Our Future.
+          </span>
+        </h1>
+
+        <div class="hero-line"></div>
+
+        <p>
+          Discover the vision, values, people and educational
+          philosophy behind PREPSA as we nurture confident,
+          responsible and globally competitive leaders.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#our-story" class="btn btn-gold">
+            Explore Our Story
+          </a>
+
+          <a href="#leadership" class="btn btn-outline">
+            Meet Our Leadership
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- OUR STORY -->
+
+    <section id="our-story" class="page-section">
+
+      <div class="container story-grid">
+
+        <div class="story-content">
+
+          <span class="eyebrow">
+            Who We Are
+          </span>
+
+          <h2>
+            Nurturing Stars, Building Leaders
+          </h2>
+
+          <p>
+            Prescious Prime Stars Academy (PREPSA) is an
+            educational institution in Apete, Abeokuta,
+            Ogun State, Nigeria, committed to quality
+            education and the total development of every child.
+          </p>
+
+          <p>
+            We nurture learners academically, morally,
+            spiritually, socially, emotionally and
+            technologically to become confident, responsible
+            and globally competitive leaders.
+          </p>
+
+        </div>
+
+        <div class="motto-card">
+
+          <span class="eyebrow">
+            Our School Motto
+          </span>
+
+          <h3>Arise and Shine!</h3>
+
+          <p>
+            Learn · Lead · Shine
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VISION AND MISSION -->
+
+    <section
+      id="vision-mission"
+      class="page-section"
+      style="background:#FFFFFF"
+    >
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">
+            Our Direction
+          </span>
+
+          <h2>Vision, Mission & Philosophy</h2>
+
+        </div>
+
+        <div class="card-grid">
+
+          <article class="premium-card">
+
+            <h3>Our Vision</h3>
+
+            <p>
+              To become a leading training-learning centre
+              in the child's total development, academic
+              excellence and leadership capacity building.
+            </p>
+
+          </article>
+
+          <article class="premium-card">
+
+            <h3>Our Mission</h3>
+
+            <p>
+              To nurture and develop learners academically,
+              morally, spiritually, socially, emotionally
+              and technologically for responsible global
+              leadership.
+            </p>
+
+          </article>
+
+          <article class="premium-card">
+
+            <h3>Our Philosophy</h3>
+
+            <p>
+              Every child has unique potential that can
+              be developed through quality teaching,
+              discipline, creativity, character formation
+              and supportive learning experiences.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CORE VALUES -->
+
+    <section
+      id="core-values"
+      class="page-section dark-section"
+    >
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">
+            Our Foundation
+          </span>
+
+          <h2>Our Core Values</h2>
+
+          <p>
+            The principles that guide our teaching,
+            leadership and school community.
+          </p>
+
+        </div>
+
+        <div class="values-grid">
+
+          <article class="value-card">
+            <span class="value-number">01</span>
+            <h3>Excellence</h3>
+          </article>
+
+          <article class="value-card">
+            <span class="value-number">02</span>
+            <h3>Leadership</h3>
+          </article>
+
+          <article class="value-card">
+            <span class="value-number">03</span>
+            <h3>Innovation</h3>
+          </article>
+
+          <article class="value-card">
+            <span class="value-number">04</span>
+            <h3>Discipline</h3>
+          </article>
+
+          <article class="value-card">
+            <span class="value-number">05</span>
+            <h3>Character</h3>
+          </article>
+
+          <article class="value-card">
+            <span class="value-number">06</span>
+            <h3>Confidence</h3>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- LEADERSHIP TEAM -->
+
+    <section id="leadership" class="page-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">
+            The People Behind PREPSA
+          </span>
+
+          <h2>Meet Our Leadership Team</h2>
+
+          <p>
+            The people guiding our educational vision,
+            nurturing excellence and shaping the future
+            of our school community.
+          </p>
+
+        </div>
+
+        <!--
+          Leadership profiles will be loaded here.
+          Each profile will support:
+          - Official portrait
+          - Full name
+          - Leadership position
+          - Qualifications
+          - Biography
+          - Leadership pitch
+          - Social media links
+        -->
+
+        <div
+          id="prepsa-leadership-team"
+          class="card-grid"
+          aria-live="polite"
+        ></div>
+
+      </div>
+
+    </section>
+
+    <!-- FUTURE CTA -->
+
+    <section class="page-section future-cta">
+
+      <div class="container">
+
+        <span class="eyebrow">
+          Our Commitment
+        </span>
+
+        <h2>
+          Raising Stars,
+          <span class="gold-text">
+            Shaping Global Leaders.
+          </span>
+        </h2>
+
+        <p>
+          Discover the learning experiences,
+          opportunities and memorable moments
+          that define PREPSA.
+        </p>
+
+        <div class="hero-actions">
+
+          <a
+            href="./index.html#admissions"
+            class="btn btn-gold"
+          >
+            Explore Admissions
+          </a>
+
+          <a
+            href="./gallery.html"
+            class="btn btn-outline"
+          >
+            Explore Gallery
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="about-footer">
+
+    <strong>Prescious Prime Stars Academy</strong>
+
+    <p>Arise and Shine!</p>
+
+    <p>
+      Apete, Abeokuta, Ogun State, Nigeria
+    </p>
+
+    <p>
+      © 2026 PREPSA. All rights reserved.
+    </p>
+
+  </footer>
+
+  <!-- EXISTING DYNAMIC SCHOOL LOGO LOADER -->
+
+  <script
+    type="module"
+    src="./js/site-logo.js"
+  ></script>
+
+</body>
+</html>
