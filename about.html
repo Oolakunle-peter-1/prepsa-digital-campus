@@ -825,6 +825,47 @@
         transition-duration: .01ms !important;
       }
     }
+    /* ================= LEADERSHIP LOADING ================= */
+
+.leadership-loading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 180px;
+  padding: 32px 20px;
+  color: #64748b;
+  text-align: center;
+}
+
+.leadership-loading p {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.leadership-spinner {
+  width: 42px;
+  height: 42px;
+  border: 3px solid rgba(212, 175, 55, 0.18);
+  border-top-color: #D4AF37;
+  border-right-color: #00B4D8;
+  border-radius: 50%;
+  animation: leadershipSpin 0.9s linear infinite;
+}
+
+@keyframes leadershipSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leadership-spinner {
+    animation: none;
+  }
+}
   </style>
 </head>
 
@@ -1120,10 +1161,21 @@
         -->
 
         <div
-          id="prepsa-leadership-team"
-          class="card-grid"
-          aria-live="polite"
-        ></div>
+  id="prepsa-leadership-team"
+  class="card-grid"
+  aria-live="polite"
+>
+  <div class="leadership-loading">
+    <div class="leadership-spinner"></div>
+    <p>Loading leadership profiles...</p>
+  </div>
+</div>
+
+<noscript>
+  <p style="text-align:center; color:#64748b;">
+    Please enable JavaScript to view our leadership team.
+  </p>
+</noscript>
 
       </div>
 
